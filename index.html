@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultmessages='false' b:layoutsVersion='3' b:responsive='true' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/gastats' xmlns:data='http://www.google.com/schema/gadget' xmlns:expr='http://www.google.com/schema/gadget'>
+<head>
+    <title>DocsTool - Free Online Document Utilities</title>
+    <b:skin><![CDATA[
+        /* Minimal Skin */
+    ]]></b:skin>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'></script>
+    <style>
+        :root { --primary: #0061ff; --primary-grad: linear-gradient(135deg, #0061ff, #60efff); --bg: #f9fafb; --card: #ffffff; --text: #1f2937; --border: #e5e7eb; }
+        .dark-mode { --bg: #0f172a; --card: #1e293b; --text: #f3f4f6; --border: #334155; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; transition: 0.3s; line-height: 1.6; }
+        .theme-toggle { position: fixed; top: 15px; right: 20px; padding: 10px 15px; border-radius: 50px; cursor: pointer; background: var(--primary-grad); color: white; border: none; font-weight: bold; z-index: 1000; }
+        .logo-container { padding: 40px 20px 10px; text-align: center; }
+        .logo-box { width: 45px; height: 45px; background: var(--primary-grad); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,97,255,0.3); font-size: 24px; color: white; }
+        .logo-text { font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-left: 10px; vertical-align: middle; }
+        header { text-align: center; padding: 20px 20px 40px; }
+        .main-tool { background: var(--card); border: 1px solid var(--border); border-radius: 20px; max-width: 900px; margin: 0 auto 50px; padding: 40px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 250px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); border-radius: 12px; padding: 20px; font-size: 1.1rem; margin-bottom: 20px; box-sizing: border-box; }
+        button { padding: 14px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; margin: 5px; }
+        .btn-primary { background: var(--primary-grad); color: white; }
+        .btn-pdf { background: #ef4444; color: white; }
+        .legal-container { max-width: 900px; margin: 40px auto; padding: 20px; text-align: left; }
+        .legal-card { background: var(--card); padding: 25px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 20px; }
+        .legal-card h3 { color: var(--primary); margin-top: 0; }
+        footer { text-align: center; padding: 40px; color: #666; font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <b:section id='main' showaddelement='false'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' visible='true'>
+            <b:includable id='main'>
+                <button class='theme-toggle' onclick='toggleDarkMode()'>🌓 Theme</button>
+                <div class='logo-container'>
+                    <div class='logo-box'>📄</div>
+                    <span class='logo-text'>DocsTool</span>
+                </div>
+                <header>
+                    <h1>Smart Document Processing</h1>
+                    <p>Edit your text and export to professional PDF files instantly.</p>
+                </header>
+                <div class='main-tool'>
+                    <textarea id='inputText' placeholder='Paste your text here...'></textarea>
+                    <div class='btn-group'>
+                        <button class='btn-primary' onclick='toUpperCase()'>UPPERCASE</button>
+                        <button class='btn-primary' onclick='toLowerCase()'>lowercase</button>
+                        <button class='btn-pdf' onclick='saveAsPDF()'>📥 Export PDF</button>
+                    </div>
+                </div>
+                <div class='legal-container'>
+                    <div class='legal-card'>
+                        <h3>About DocsTool</h3>
+                        <p>DocsTool is a free, web-based utility designed to help students, writers, and professionals manage their documents without expensive software.</p>
+                    </div>
+                    <div class='legal-card'>
+                        <h3>Privacy Policy</h3>
+                        <p>Your privacy is our priority. All text processing happens directly in your browser. We do not store or share your data.</p>
+                    </div>
+                    <div class='legal-card'>
+                        <h3>Contact Us</h3>
+                        <p>Have suggestions? Reach the DocsTool team through our official blog profile. We love feedback!</p>
+                    </div>
+                </div>
+                <footer>
+                    &#169; 2026 DocsTool | Fast. Free. Secure.
+                </footer>
+                <script>
+                    function toggleDarkMode() { document.body.classList.toggle(&#39;dark-mode&#39;); }
+                    function toUpperCase() { var t = document.getElementById(&#39;inputText&#39;); t.value = t.value.toUpperCase(); }
+                    function toLowerCase() { var t = document.getElementById(&#39;inputText&#39;); t.value = t.value.toLowerCase(); }
+                    function saveAsPDF() {
+                        var val = document.getElementById(&#39;inputText&#39;).value;
+                        if(!val) { alert(&#39;Please enter text&#39;); return; }
+                        var temp = document.createElement(&#39;div&#39;);
+                        temp.style = &#39;padding:40px; white-space:pre-wrap; font-family: serif;&#39;;
+                        temp.innerText = val;
+                        html2pdf().from(temp).save(&#39;DocsTool-Export.pdf&#39;);
+                    }
+                </script>
+            </b:includable>
+        </b:widget>
+    </b:section>
+</body>
+</html>
